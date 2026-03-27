@@ -11,3 +11,39 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* ExecutiveHero: logo + first subtitle line — single vertical group */
+.hero-center-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Second hero line: optical alignment (wrapper + inline block) */
+.hero-subtitle-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 7px;
+}
+
+@media (min-width: 900px) {
+  .hero-subtitle-wrapper {
+    margin-top: 8px;
+  }
+}
+
+.hero-subtitle {
+  display: inline-block;
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.6 !important;
+  position: static;
+}
+
+/* RTL: fine nudge so نبتكر reads above الاعمال */
+.hero-subtitle[dir='rtl'] {
+  transform: translateX(-20px);
+}

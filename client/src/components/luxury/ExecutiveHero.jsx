@@ -2,7 +2,6 @@ import React from 'react';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import Grid from '@mui/material/Grid';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useRTL } from '../../hooks/useRTL';
@@ -11,56 +10,39 @@ import logodaq from '../../images/logodaq.png';
 const ExecutiveHero = () => {
   const { t } = useTranslation();
   const { isRTL } = useRTL();
-  // Hero section background with subtle cinematic motion
-  const HeroBackground = () => (
-    <Box
-      sx={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        overflow: 'hidden',
-        zIndex: 0,
-      }}
-    >
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          width: '100%',
-          height: '100%',
-          backgroundImage: "url('/hero-background.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          transform: 'scale(1.05)',
-          willChange: 'transform',
-          animation: 'heroBgMotion 25s ease-in-out infinite',
-          '@keyframes heroBgMotion': {
-            '0%, 100%': { transform: 'scale(1.03)' },
-            '50%': { transform: 'scale(1.06)' },
-          },
-        }}
-      />
-    </Box>
-  );
-
   return (
     <Box
+      component="section"
       sx={{
-        minHeight: { xs: 'auto', md: '80vh' },
         position: 'relative',
         display: 'flex',
         alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: { xs: 'min(100dvh, 920px)', md: 'min(100vh, 960px)' },
+        width: '100%',
         overflow: 'hidden',
-        pb: { xs: 3, md: 5 },
+        py: { xs: 4, md: 6 },
       }}
     >
-      <HeroBackground />
+      {/* Hero background video */}
+      <video
+        className="hero-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          zIndex: 0,
+        }}
+      >
+        <source src="/SITEV03.mp4" type="video/mp4" />
+      </video>
 
       {/* Dark overlay for text readability and cinematic look */}
       <Box
@@ -70,326 +52,124 @@ const ExecutiveHero = () => {
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.5)',
+          backgroundColor: 'rgba(0, 0, 0, 0.55)',
           zIndex: 1,
         }}
       />
 
       <Container
         maxWidth="xl"
-        sx={{ position: 'relative', zIndex: 2, px: { xs: 2, sm: 3, md: 4 } }}
+        sx={{
+          position: 'relative',
+          zIndex: 10,
+          width: '100%',
+          px: { xs: 2, sm: 3, md: 4 },
+        }}
       >
-        <motion.div>
-          <Grid
-            container
-            spacing={{ xs: 4, md: 8 }}
-            alignItems="center"
-            sx={{ minHeight: { xs: 'auto', md: '80vh' }, py: { xs: 6, md: 0 } }}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* Vertical float: logo + subtitle move together */}
+          <motion.div
+            animate={{ y: [0, -12, 0] }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            style={{ willChange: 'transform' }}
           >
-            {/* Content - Strategically Positioned with RTL Support */}
-            <Grid item xs={12} lg={7}>
-              <Box sx={{
+            <Box
+              className="hero-content"
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                /* LTR layout keeps logo + text stacked on the same vertical axis; dir on text handles Arabic */
+                direction: 'ltr',
+                width: '100%',
                 maxWidth: 800,
-                pl: { xs: 0, md: 4, lg: isRTL ? 0 : 8 },
-                pr: { xs: 0, md: isRTL ? 4 : 2, lg: isRTL ? 8 : 0 },
-                textAlign: isRTL ? 'right' : 'left',
-                direction: isRTL ? 'rtl' : 'ltr',
-              }}>
-                {/* Executive Badge */}
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, ease: "easeOut" }}
-                >
-                  <Box
-                    sx={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 3,
-                      mb: 6,
-                      px: 4,
-                      py: 2,
-                      background: 'linear-gradient(135deg, rgba(230, 126, 34, 0.15) 0%, rgba(230, 126, 34, 0.1) 100%)',
-                      border: '1px solid rgba(230, 126, 34, 0.25)',
-                      borderRadius: 60,
-                      backdropFilter: 'blur(16px)',
-                      boxShadow: '0 8px 32px rgba(230, 126, 34, 0.2)',
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        width: 12,
-                        height: 12,
-                        borderRadius: '50%',
-                        background: 'linear-gradient(135deg, rgb(230, 126, 34) 0%, rgb(230, 126, 34) 100%)',
-                        animation: 'executivePulse 3s infinite',
-                        '@keyframes executivePulse': {
-                          '0%, 100%': { opacity: 1, transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(230, 126, 34, 0.7)' },
-                          '50%': { opacity: 0.8, transform: 'scale(1.1)', boxShadow: '0 0 0 8px rgba(230, 126, 34, 0)' },
-                        },
-                      }}
-                    />
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        color: 'rgb(245, 243, 238)',
-                        fontWeight: 600,
-                        letterSpacing: '1.5px',
-                        textTransform: 'uppercase',
-                        fontSize: '0.95rem',
-                      }}
-                    >
-                      {t('hero.badge')}
-                    </Typography>
-                  </Box>
-                </motion.div>
-
-                {/* Main Headline - Powerful & Balanced */}
-                <motion.div
-                  initial={{ opacity: 0, y: 60 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
-                >
-                  <Typography
-                    variant="h1"
-                    sx={{
-                      mb: 4,
-                      fontWeight: 800,
-                      lineHeight: 0.95,
-                      letterSpacing: '-0.025em',
-                    }}
-                  >
-                    {t('hero.title')}
-                    <br />
-                    <Box component="span" sx={{
-                      background: 'linear-gradient(135deg, rgb(245, 243, 238) 0%, rgb(245, 243, 238) 50%, rgb(245, 243, 238) 100%)',
-                      backgroundClip: 'text',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      position: 'relative',
-                      '&::after': {
-                        content: '""',
-                        position: 'absolute',
-                        bottom: '-8px',
-                        left: isRTL ? 'auto' : 0,
-                        right: isRTL ? 0 : 'auto',
-                        width: '60%',
-                        height: '4px',
-                        background: 'linear-gradient(90deg, rgb(230, 126, 34) 0%, rgb(230, 126, 34) 100%)',
-                        borderRadius: '2px',
-                        opacity: 0.6,
-                      },
-                    }}>
-                      {t('hero.titleHighlight')}
-                    </Box>
-                  </Typography>
-                </motion.div>
-
-                {/* Executive Subtitle */}
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, ease: "easeOut", delay: 0.6 }}
-                >
-                  <Typography
-                    variant="subtitle1"
-                    sx={{
-                      mb: 6,
-                      maxWidth: 600,
-                      lineHeight: 1.6,
-                      fontSize: '1.35rem',
-                      fontWeight: 400,
-                      color: 'rgb(245, 243, 238)',
-                    }}
-                  >
-                    {t('hero.subtitle')}
-                  </Typography>
-                </motion.div>
-
-                {/* Executive Metrics */}
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, ease: "easeOut", delay: 1.2 }}
-                >
-                  <Box sx={{
-                    display: 'flex',
-                    gap: { xs: 4, md: 6 },
-                    flexWrap: { xs: 'wrap', md: 'nowrap' },
-                    flexDirection: isRTL ? 'row-reverse' : 'row',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    width: '100%',
-                  }}>
-                    {[
-                      { label: t('hero.metrics.aiSystems'), value: '4M+' },
-                      { label: t('hero.metrics.aviationPartners'), value: '50K+' },
-                      { label: t('hero.metrics.successRate'), value: '60%' },
-                    ].map((metric) => (
-                      <Box
-                        key={metric.label}
-                        sx={{
-                          flex: 1,
-                          minWidth: { xs: 160, md: 0 },
-                          textAlign: 'center',
-                        }}
-                      >
-                        <Typography
-                          variant="h3"
-                          sx={{
-                            color: 'rgb(245, 243, 238)',
-                            fontWeight: 800,
-                            mb: 0.5,
-                            fontSize: 'clamp(2rem, 4vw, 2.5rem)',
-                          }}
-                        >
-                          {metric.value}
-                        </Typography>
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            color: 'rgb(245, 243, 238)',
-                            textTransform: 'uppercase',
-                            letterSpacing: '1.2px',
-                            fontSize: '0.85rem',
-                            fontWeight: 500,
-                          }}
-                        >
-                          {metric.label}
-                        </Typography>
-                      </Box>
-                    ))}
-                  </Box>
-                </motion.div>
-              </Box>
-            </Grid>
-
-            {/* Right Visualization */}
-            <Grid item xs={12} lg={5}>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8, x: 100 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ duration: 1.5, ease: "easeOut", delay: 0.6 }}
-              >
+                mx: 'auto',
+              }}
+            >
+              <div className="hero-center-group">
                 <Box
+                  component="h1"
                   sx={{
-                    position: 'relative',
-                    height: { xs: 400, md: 600 },
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
+                    m: 0,
+                    p: 0,
+                    width: '100%',
+                    position: 'static',
                   }}
                 >
-                  {/* Central AI Core */}
                   <Box
+                    component="img"
+                    src={logodaq}
+                    alt={`${t('hero.title')} ${t('hero.titleHighlight')}`}
                     sx={{
-                      width: { xs: 200, md: 280 },
-                      height: { xs: 200, md: 280 },
+                      width: { xs: 80, sm: 100, md: 120 },
+                      height: { xs: 80, sm: 100, md: 120 },
+                      flexShrink: 0,
+                      display: 'block',
                       borderRadius: '50%',
-                      background: `
-                        radial-gradient(circle, 
-                          rgba(230, 126, 34, 0.3) 0%, 
-                          rgba(230, 126, 34, 0.2) 40%, 
-                          rgba(230, 126, 34, 0.1) 70%, 
-                          transparent 100%
-                        )
-                      `,
-                      border: '3px solid rgba(230, 126, 34, 0.4)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      position: 'relative',
-                      animation: 'coreRotate 30s linear infinite',
-                      backdropFilter: 'blur(8px)',
-                      boxShadow: '0 0 60px rgba(230, 126, 34, 0.3), inset 0 0 60px rgba(230, 126, 34, 0.2)',
-                      '@keyframes coreRotate': {
-                        '0%': { transform: 'rotate(0deg)' },
-                        '100%': { transform: 'rotate(360deg)' },
-                      },
+                      border: '2px solid rgb(230, 126, 34)',
+                      objectFit: 'cover',
+                      boxSizing: 'border-box',
                     }}
-                  >
-                    <Box
-                      component="img"
-                      src={logodaq}
-                      alt="Daqiqat Tayaran"
-                      sx={{
-                        width: { xs: '65%', md: '70%' },
-                        height: 'auto',
-                        display: 'block',
-                        borderRadius: '50%',
-                        animation: 'counterRotate 30s linear infinite',
-                        '@keyframes counterRotate': {
-                          '0%': { transform: 'rotate(0deg)' },
-                          '100%': { transform: 'rotate(-360deg)' },
-                        },
-                      }}
-                    />
-                  </Box>
-
-                  {/* Orbiting Intelligence Nodes */}
-                  {[
-                    { label: t('pages.home.divisions.tech'), angle: 0, radius: 180, color: 'rgb(245, 243, 238)' },
-                    { label: t('pages.home.divisions.media'), angle: 120, radius: 180, color: 'rgb(245, 243, 238)' },
-                    { label: t('pages.home.divisions.academy'), angle: 240, radius: 180, color: 'rgb(245, 243, 238)' },
-                  ].map((node, index) => (
-                    <Box
-                      key={node.label}
-                      sx={{
-                        position: 'absolute',
-                        width: { xs: 90, md: 120 },
-                        height: { xs: 90, md: 120 },
-                        borderRadius: '50%',
-                        background: `linear-gradient(135deg, 
-                          rgba(11, 11, 11, 0.9) 0%, 
-                          rgba(11, 11, 11, 0.8) 100%
-                        )`,
-                        border: '2px solid rgba(230, 126, 34, 0.4)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backdropFilter: 'blur(12px)',
-                        boxShadow: '0 8px 32px rgba(230, 126, 34, 0.3)',
-                        animation: `orbit${index} ${25 + index * 5}s linear infinite`,
-                        transformOrigin: `${node.radius}px ${node.radius}px`,
-                        '@keyframes orbit0': {
-                          '0%': { transform: 'rotate(0deg) translateX(180px) rotate(0deg)' },
-                          '100%': { transform: 'rotate(360deg) translateX(180px) rotate(-360deg)' },
-                        },
-                        '@keyframes orbit1': {
-                          '0%': { transform: 'rotate(120deg) translateX(180px) rotate(-120deg)' },
-                          '100%': { transform: 'rotate(480deg) translateX(180px) rotate(-480deg)' },
-                        },
-                        '@keyframes orbit2': {
-                          '0%': { transform: 'rotate(240deg) translateX(180px) rotate(-240deg)' },
-                          '100%': { transform: 'rotate(600deg) translateX(180px) rotate(-600deg)' },
-                        },
-                      }}
-                    >
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          color: node.color,
-                          fontWeight: 700,
-                          fontSize: { xs: '0.65rem', md: '0.75rem' },
-                          textAlign: 'center',
-                          lineHeight: 1.2,
-                          letterSpacing: isRTL ? '0' : '1px',
-                          width: '100%',
-                          px: 3,
-                          direction: isRTL ? 'rtl' : 'ltr',
-                          fontFamily: isRTL
-                            ? '"DIN Next Arabic", "Cairo", "29LT Bukra", "Tajawal", "Noto Sans Arabic", sans-serif'
-                            : '"SF Pro Display", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif',
-                        }}
-                      >
-                        {node.label}
-                      </Typography>
-                    </Box>
-                  ))}
+                  />
                 </Box>
-              </motion.div>
-            </Grid>
-          </Grid>
+                <Typography
+                  variant="body1"
+                  component="p"
+                  dir={isRTL ? 'rtl' : 'ltr'}
+                  align="center"
+                  sx={{
+                    m: 0,
+                    position: 'static',
+                    left: 'auto',
+                    right: 'auto',
+                    width: '100%',
+                    maxWidth: { xs: '100%', sm: '90%', md: 720 },
+                    textAlign: 'center',
+                    lineHeight: { xs: 1.65, md: 1.7 },
+                    fontSize: { xs: '1.25rem', sm: '1.38rem', md: '1.52rem' },
+                    fontWeight: 700,
+                    color: 'rgba(255, 255, 255, 0.98)',
+                    textShadow:
+                      '0 1px 2px rgba(0, 0, 0, 0.85), 0 2px 12px rgba(0, 0, 0, 0.55)',
+                  }}
+                >
+                  {t('hero.subtitleLine1')}
+                </Typography>
+              </div>
+
+              <div className="hero-subtitle-wrapper">
+                <Typography
+                  variant="body1"
+                  component="p"
+                  className="hero-subtitle"
+                  dir={isRTL ? 'rtl' : 'ltr'}
+                  align="center"
+                  sx={{
+                    m: 0,
+                    fontSize: { xs: '1.25rem', sm: '1.38rem', md: '1.52rem' },
+                    fontWeight: 700,
+                    color: 'rgba(255, 255, 255, 0.98)',
+                    textShadow:
+                      '0 1px 2px rgba(0, 0, 0, 0.85), 0 2px 12px rgba(0, 0, 0, 0.55)',
+                  }}
+                >
+                  {t('hero.subtitleLine2')}
+                </Typography>
+              </div>
+            </Box>
+          </motion.div>
         </motion.div>
       </Container>
     </Box>

@@ -3,7 +3,6 @@
     "home": "Home",
     "avtech": "Technology Sector",
     "academy": "Daqiqat Tayaran Academy",
-    "login": "Login",
     "register": "Register",
     "admin": "Admin",
     "logout": "Logout",
@@ -17,7 +16,8 @@
     "badge": "We innovate in three solutions: business content, technical, and artistic production",
     "title": "Daqiqat",
     "titleHighlight": "Tayaran",
-    "subtitle": "The Kingdom’s leading aviation media platform, delivering specialized industry content, cinematic production, and strategic storytelling that supports the transformation of Saudi Arabia’s aviation sector in alignment with Vision 2030.",
+    "subtitleLine1": "We innovate in three solutions:",
+    "subtitleLine2": "Business content, programming and technology, and artistic production.",
     "exploreButton": "Explore Platform",
     "aiSolutionsButton": "AI Solutions",
     "metrics": {

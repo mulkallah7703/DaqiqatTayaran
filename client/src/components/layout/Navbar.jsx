@@ -134,24 +134,6 @@ const LuxuryNavbar = () => {
             />
           </ListItem>
         ))}
-        {!isAuthenticated && (
-          <>
-            <Box sx={{ mx: 2, my: 2, height: 1, background: 'rgba(230, 126, 34, 0.1)' }} />
-            <ListItem
-              component={Link}
-              to="/login"
-              onClick={handleDrawerToggle}
-              sx={{
-                mx: 2,
-                mb: 1,
-                borderRadius: 2,
-                '&:hover': { backgroundColor: 'rgba(230, 126, 34, 0.1)' }
-              }}
-            >
-              <ListItemText primary="Executive Access" />
-            </ListItem>
-          </>
-        )}
       </List>
     </Box>
   );
@@ -262,29 +244,23 @@ const LuxuryNavbar = () => {
                   </motion.div>
                 ))}
               </Box>
-              {/* Arabic: Left section — Login + Language (fixed to left edge) */}
+              {/* Arabic: Left section — account menu (when signed in) + Language */}
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: { xs: 2, md: 2.5 }, flexDirection: 'row-reverse' }}>
-                {!isMobile && (
-                  isAuthenticated ? (
-                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                      <IconButton size="large" aria-label="account of current user" aria-controls="primary-search-account-menu" aria-haspopup="true" onClick={handleProfileMenuOpen} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>
-                        {user?.avatar ? <Avatar src={user.avatar} alt={user.name} sx={{ width: 36, height: 36, border: '2px solid rgba(230, 126, 34, 0.3)' }} /> : <AccountCircle sx={{ fontSize: 36 }} />}
-                      </IconButton>
-                      <Menu anchorEl={anchorEl} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} keepMounted transformOrigin={{ vertical: 'top', horizontal: 'right' }} open={Boolean(anchorEl)} onClose={handleMenuClose} PaperProps={{ sx: { mt: 1, background: 'linear-gradient(145deg, rgba(11, 11, 11, 0.95) 0%, rgba(11, 11, 11, 0.95) 100%)', backdropFilter: 'blur(20px)', border: '1px solid rgba(230, 126, 34, 0.2)', borderRadius: 2, minWidth: 200 } }}>
-                        <MenuItem onClick={handleMenuClose} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>
-                          <Box><Typography variant="body2" sx={{ fontWeight: 600 }}>{user?.name}</Typography><Typography variant="caption" sx={{ color: 'rgb(245, 243, 238)' }}>Executive Access</Typography></Box>
-                        </MenuItem>
-                        {(user?.role === 'admin' || user?.role === 'editor') && (
-                          <MenuItem onClick={() => { navigate('/admin'); handleMenuClose(); }} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>Executive Dashboard</MenuItem>
-                        )}
-                        <MenuItem onClick={handleLogout} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>Sign Out</MenuItem>
-                      </Menu>
-                    </Box>
-                  ) : (
-                    <Button component={Link} to="/login" variant="outlined" size="small" sx={{ borderColor: 'rgba(230, 126, 34, 0.3)', color: 'rgb(245, 243, 238)', py: 0.35, '&:hover': { borderColor: 'rgba(230, 126, 34, 0.6)', background: 'rgba(230, 126, 34, 0.1)' } }}>
-                      {t('nav.login')}
-                    </Button>
-                  )
+                {!isMobile && isAuthenticated && (
+                  <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <IconButton size="large" aria-label="account of current user" aria-controls="primary-search-account-menu" aria-haspopup="true" onClick={handleProfileMenuOpen} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>
+                      {user?.avatar ? <Avatar src={user.avatar} alt={user.name} sx={{ width: 36, height: 36, border: '2px solid rgba(230, 126, 34, 0.3)' }} /> : <AccountCircle sx={{ fontSize: 36 }} />}
+                    </IconButton>
+                    <Menu anchorEl={anchorEl} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} keepMounted transformOrigin={{ vertical: 'top', horizontal: 'right' }} open={Boolean(anchorEl)} onClose={handleMenuClose} PaperProps={{ sx: { mt: 1, background: 'linear-gradient(145deg, rgba(11, 11, 11, 0.95) 0%, rgba(11, 11, 11, 0.95) 100%)', backdropFilter: 'blur(20px)', border: '1px solid rgba(230, 126, 34, 0.2)', borderRadius: 2, minWidth: 200 } }}>
+                      <MenuItem onClick={handleMenuClose} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>
+                        <Box><Typography variant="body2" sx={{ fontWeight: 600 }}>{user?.name}</Typography><Typography variant="caption" sx={{ color: 'rgb(245, 243, 238)' }}>Executive Access</Typography></Box>
+                      </MenuItem>
+                      {(user?.role === 'admin' || user?.role === 'editor') && (
+                        <MenuItem onClick={() => { navigate('/admin'); handleMenuClose(); }} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>Executive Dashboard</MenuItem>
+                      )}
+                      <MenuItem onClick={handleLogout} sx={{ color: 'rgb(245, 243, 238)', '&:hover': { background: 'rgba(230, 126, 34, 0.1)' } }}>Sign Out</MenuItem>
+                    </Menu>
+                  </Box>
                 )}
                 <LanguageSwitcher />
               </Box>
@@ -324,9 +300,9 @@ const LuxuryNavbar = () => {
                   ))}
                 </Box>
               )}
-              {/* English: Actions Section */}
+              {/* English: Actions — account menu when signed in + language */}
               <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2, md: 2.5 }, flexDirection: 'row' }}>
-                {isAuthenticated ? (
+                {isAuthenticated && (
                   <>
                     <IconButton
                       size="large"
@@ -420,28 +396,6 @@ const LuxuryNavbar = () => {
                       </MenuItem>
                     </Menu>
                   </>
-                ) : (
-                  !isMobile && (
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                      <Button
-                        component={Link}
-                        to="/login"
-                        variant="outlined"
-                        size="small"
-                        sx={{
-                          borderColor: 'rgba(230, 126, 34, 0.3)',
-                          color: 'rgb(245, 243, 238)',
-                          py: 0.35,
-                          '&:hover': {
-                            borderColor: 'rgba(230, 126, 34, 0.6)',
-                            background: 'rgba(230, 126, 34, 0.1)',
-                          },
-                        }}
-                      >
-                        {t('nav.login')}
-                      </Button>
-                    </Box>
-                  )
                 )}
                 <LanguageSwitcher />
               </Box>
