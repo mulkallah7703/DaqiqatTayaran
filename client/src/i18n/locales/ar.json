@@ -75,7 +75,17 @@
     "operations": "محتوى منشور",
     "operationsDescription": "إنتاج مستمر وتأثير متصاعد",
     "digitalSolutions": "معدل نمو شهري",
-    "solutionsDescription": "توسع رقمي متسارع ومستدام"
+    "solutionsDescription": "توسع رقمي متسارع ومستدام",
+    "totalViews": "إجمالي المشاهدات",
+    "totalViewsDescription": "مجموع المشاهدات على جميع المنصات",
+    "totalReach": "إجمالي الوصول",
+    "totalReachDescription": "عدد الحسابات التي وصلها المحتوى",
+    "totalLikes": "إجمالي اللايكات",
+    "totalLikesDescription": "إعجابات الجمهور على المحتوى",
+    "totalComments": "إجمالي التعليقات",
+    "totalCommentsDescription": "تفاعل الجمهور بالتعليقات",
+    "totalInteractions": "إجمالي التفاعل",
+    "totalInteractionsDescription": "المشاركات والحفظ وإعادة النشر"
   },
   "brandIdentity": {
     "title": "حلول محتوى الأعمال",
