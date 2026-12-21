@@ -108,6 +108,7 @@ app.use('/api/content', require('./routes/content'));
 app.use('/api/courses', require('./routes/courses'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/ai', require('./routes/ai'));
+app.use('/api/social-stats', require('./routes/socialStats'));
 
 /* =========================
    Serve Frontend

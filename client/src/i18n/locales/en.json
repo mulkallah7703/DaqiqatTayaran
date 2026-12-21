@@ -75,7 +75,17 @@
     "operations": "Published Content Pieces",
     "operationsDescription": "Consistent premium production",
     "digitalSolutions": "Monthly Growth Rate",
-    "solutionsDescription": "Sustained digital expansion"
+    "solutionsDescription": "Sustained digital expansion",
+    "totalViews": "Total Views",
+    "totalViewsDescription": "Combined views across all platforms",
+    "totalReach": "Total Reach",
+    "totalReachDescription": "Accounts reached by the content",
+    "totalLikes": "Total Likes",
+    "totalLikesDescription": "Audience likes on the content",
+    "totalComments": "Total Comments",
+    "totalCommentsDescription": "Audience engagement through comments",
+    "totalInteractions": "Total Interactions",
+    "totalInteractionsDescription": "Shares, saves, and reposts"
   },
   "brandIdentity": {
     "title": "Business Content Solutions",

@@ -16,26 +16,64 @@ const ExecutiveMetrics = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.3 });
 
+  // Live social totals from the analyser (via our own backend). Refreshes automatically every 60s.
+  const [social, setSocial] = useState(null);
+  const [socialLoaded, setSocialLoaded] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await fetch('/api/social-stats', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (!cancelled && data && data.available) setSocial(data);
+        }
+      } catch (err) {
+        // keep the last numbers on screen
+      } finally {
+        if (!cancelled) setSocialLoaded(true);
+      }
+    };
+    load();
+    const id = setInterval(load, 60000);
+    return () => { cancelled = true; clearInterval(id); };
+  }, []);
+  const live = (key) => (social && typeof social[key] === 'number' ? social[key] : null);
+
   const metrics = useMemo(() => ([
     {
-      value: 4,
-      suffix: 'M+',
-      label: t('executiveMetrics.vision2030'),
-      description: t('executiveMetrics.visionDescription'),
+      value: live('views'),
+      suffix: '',
+      label: t('executiveMetrics.totalViews'),
+      description: t('executiveMetrics.totalViewsDescription'),
       color: ACCENT_COLOR,
     },
     {
-      value: 3,
-      suffix: 'M+',
-      label: t('executiveMetrics.aiModels'),
-      description: t('executiveMetrics.aiDescription'),
+      value: live('reach'),
+      suffix: '',
+      label: t('executiveMetrics.totalReach'),
+      description: t('executiveMetrics.totalReachDescription'),
       color: ACCENT_COLOR,
     },
     {
-      value: 50000,
-      suffix: '+',
-      label: t('executiveMetrics.activeProjects'),
-      description: t('executiveMetrics.projectsDescription'),
+      value: live('likes'),
+      suffix: '',
+      label: t('executiveMetrics.totalLikes'),
+      description: t('executiveMetrics.totalLikesDescription'),
+      color: ACCENT_COLOR,
+    },
+    {
+      value: live('comments'),
+      suffix: '',
+      label: t('executiveMetrics.totalComments'),
+      description: t('executiveMetrics.totalCommentsDescription'),
+      color: ACCENT_COLOR,
+    },
+    {
+      value: live('interactions'),
+      suffix: '',
+      label: t('executiveMetrics.totalInteractions'),
+      description: t('executiveMetrics.totalInteractionsDescription'),
       color: ACCENT_COLOR,
     },
     {
@@ -45,27 +83,13 @@ const ExecutiveMetrics = () => {
       description: t('executiveMetrics.successDescription'),
       color: ACCENT_COLOR,
     },
-    {
-      value: 170,
-      suffix: '+',
-      label: t('executiveMetrics.operations'),
-      description: t('executiveMetrics.operationsDescription'),
-      color: ACCENT_COLOR,
-    },
-    {
-      value: 60,
-      suffix: '%',
-      label: t('executiveMetrics.digitalSolutions'),
-      description: t('executiveMetrics.solutionsDescription'),
-      color: ACCENT_COLOR,
-    },
-  ]), [t]);
+  ]), [t, social]);
 
   const AnimatedCounter = ({ value, suffix, isVisible, delay = 0 }) => {
     const [count, setCount] = useState(0);
 
     useEffect(() => {
-      if (!isVisible) return;
+      if (!isVisible || value === null || value === undefined) return;
 
       const timer = setTimeout(() => {
         const duration = 2000;
@@ -102,7 +126,7 @@ const ExecutiveMetrics = () => {
           WebkitTextFillColor: 'transparent',
         }}
       >
-        {count.toLocaleString()}{suffix}
+        {value === null || value === undefined ? '—' : count.toLocaleString('en-US')}{value === null || value === undefined ? '' : suffix}
       </Typography>
     );
   };
