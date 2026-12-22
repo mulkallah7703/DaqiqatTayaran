@@ -16,7 +16,7 @@ const ExecutiveMetrics = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.3 });
 
-  // Live social totals from the analyser (via our own backend). Refreshes automatically every 60s.
+  // Live social totals from the analyser (via our own backend). Refreshes automatically every 6 hours.
   const [social, setSocial] = useState(null);
   const [socialLoaded, setSocialLoaded] = useState(false);
   useEffect(() => {
@@ -35,7 +35,7 @@ const ExecutiveMetrics = () => {
       }
     };
     load();
-    const id = setInterval(load, 60000);
+    const id = setInterval(load, 6 * 60 * 60 * 1000);
     return () => { cancelled = true; clearInterval(id); };
   }, []);
   const live = (key) => (social && typeof social[key] === 'number' ? social[key] : null);

@@ -5,7 +5,7 @@ const router = express.Router();
 // Source of the social totals. Local analyser by default; set ANALYSER_OVERVIEW_URL
 // to https://aviationsminuteanalysis.com/api/public/overview?period=lifetime in production.
 const SOURCE_URL = process.env.ANALYSER_OVERVIEW_URL || 'http://127.0.0.1:5050/api/public/overview?period=lifetime';
-const CACHE_MS = 60 * 1000;
+const CACHE_MS = 6 * 60 * 60 * 1000;
 const FIELDS = ['views', 'reach', 'likes', 'comments', 'interactions'];
 
 let cached = null;      // last successful payload
